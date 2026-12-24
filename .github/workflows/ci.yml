@@ -13,7 +13,7 @@ jobs:
         with:
           go-version: stable
           cache: false
-      - uses: golangci/golangci-lint-action@v10
+      - uses: golangci/golangci-lint-action@v10.0.0
         with:
           version: latest
       - run: test -z "$(gofmt -l *.go)"
