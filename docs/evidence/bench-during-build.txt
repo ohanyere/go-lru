@@ -1,0 +1,16 @@
+goos: linux
+goarch: amd64
+pkg: github.com/ohanyere/go-lru
+cpu: Intel(R) Core(TM) i5-6300U CPU @ 2.40GHz
+BenchmarkCache/1000/GetHit-2         	15188431	       113.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCache/1000/GetMiss-2        	28887414	        85.17 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCache/1000/Set-2            	 2578102	       568.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCache/1000/Parallel-2       	 4514674	       380.9 ns/op	       6 B/op	       0 allocs/op
+BenchmarkCache/100000/GetHit-2       	 5647435	       305.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCache/100000/GetMiss-2      	22820973	        71.00 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCache/100000/Set-2          	 2245140	       525.0 ns/op	       2 B/op	       0 allocs/op
+BenchmarkCache/100000/Parallel-2     	 3426322	       378.2 ns/op	       6 B/op	       0 allocs/op
+BenchmarkTenantDigest/Uncached-2     	  204940	      6782 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTenantDigest/Cached-2       	31797976	        63.74 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	github.com/ohanyere/go-lru	20.067s

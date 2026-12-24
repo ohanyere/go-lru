@@ -1,0 +1,6 @@
+go test -p 1 -v -run '^ExampleCache$'
+=== RUN   ExampleCache
+--- PASS: ExampleCache (0.00s)
+PASS
+ok  	github.com/ohanyere/go-lru	0.011s
+ok  	github.com/ohanyere/go-lru	0.180s

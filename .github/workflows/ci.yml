@@ -1,0 +1,22 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+env:
+  GOMAXPROCS: "2"
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - uses: golangci/golangci-lint-action@v8
+        with:
+          version: latest
+      - run: test -z "$(gofmt -l *.go)"
+      - run: go vet -p 1 ./...
+      - run: make test build
+      - run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
