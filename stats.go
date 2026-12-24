@@ -3,6 +3,7 @@ package lru
 // Reason identifies why an entry left the cache.
 type Reason string
 
+// Removal reasons distinguish capacity eviction, expiration and explicit deletion.
 const (
 	ReasonEvicted Reason = "evicted" // capacity pressure
 	ReasonExpired Reason = "expired"

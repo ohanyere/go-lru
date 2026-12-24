@@ -127,11 +127,12 @@ func TestCallbackPanic(t *testing.T) {
 }
 
 func TestConcurrent(t *testing.T) {
-	var tick, events atomic.Int64
+	var tick atomic.Int64
+	var events atomic.Uint64
 	c := New[int, int](32, WithClock(func() time.Time { return time.Unix(tick.Load(), 0) }),
 		WithTTL(5*time.Second), WithOnEvict(func(int, int, Reason) { events.Add(1) }))
 	var wg sync.WaitGroup
-	var deletes atomic.Int64
+	var deletes atomic.Uint64
 	for id := range 64 {
 		wg.Go(func() {
 			for i := range 1000 {
@@ -154,7 +155,7 @@ func TestConcurrent(t *testing.T) {
 	}
 	wg.Wait()
 	s := c.Stats()
-	if s.Hits+s.Misses != 64000 || events.Load() != deletes.Load()+int64(s.Expirations+s.Evictions) {
+	if s.Hits+s.Misses != 64000 || events.Load() != deletes.Load()+s.Expirations+s.Evictions {
 		t.Fatal(s, events.Load())
 	}
 }
@@ -162,8 +163,7 @@ func TestConcurrent(t *testing.T) {
 func TestJanitor(t *testing.T) {
 	var tick atomic.Int64
 	ready := make(chan *Cache[int, int], 1)
-	var c *Cache[int, int]
-	c = New[int, int](1, WithClock(func() time.Time { return time.Unix(tick.Load(), 0) }),
+	c := New[int, int](1, WithClock(func() time.Time { return time.Unix(tick.Load(), 0) }),
 		WithJanitor(time.Millisecond), WithOnEvict(func(k, v int, r Reason) {
 			cache := <-ready
 			if r != ReasonExpired || k != 1 || v != 2 {
